@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-notes"
+version = "0.1.0"
+description = "Offline voice-to-text notes: local Whisper (faster-whisper) transcription, Markdown notes, full-text search."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper>=1.1",
+    "av>=12",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+record = ["sounddevice>=0.4"]
+dev = ["pytest>=8", "sounddevice>=0.4"]
+
+[project.scripts]
+voice-notes = "voice_notes.cli:main"
+
+[tool.setuptools]
+packages = ["voice_notes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: runs the real speech model (skipped automatically if the model is not downloaded)",
+]
