@@ -180,3 +180,7 @@ voice_notes/
 scripts/          make_fixtures.ps1, make_long_sample.ps1, benchmark.py
 tests/            unit, mocked-recorder, GUI smoke, integration; fixtures/
 ```
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE).
